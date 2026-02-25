@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💣 Minesweeper</h1>
+        </header>
+
+        <div class="game-controls">
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="beginner">Beginner</button>
+                <button class="difficulty-btn" data-difficulty="intermediate">Intermediate</button>
+                <button class="difficulty-btn" data-difficulty="expert">Expert</button>
+            </div>
+
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Mines:</span>
+                    <span class="value" id="mines-count">10</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Timer:</span>
+                    <span class="value" id="timer">000</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Best:</span>
+                    <span class="value" id="best-time">--</span>
+                </div>
+            </div>
+
+            <button class="new-game-btn" id="new-game">New Game</button>
+        </div>
+
+        <div class="game-board" id="game-board"></div>
+
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <h2 id="modal-title"></h2>
+                <p id="modal-message"></p>
+                <button class="modal-btn" id="modal-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💣 Minesweeper</h1>
+            <button class="help-btn" id="help-btn" title="How to Play">❓</button>
+        </header>
+
+        <div class="game-controls">
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="beginner">🟢 Easy</button>
+                <button class="difficulty-btn" data-difficulty="intermediate">🟡 Medium</button>
+                <button class="difficulty-btn" data-difficulty="expert">🔴 Hard</button>
+            </div>
+
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">Mines:</span>
+                    <span class="value" id="mines-count">10</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Timer:</span>
+                    <span class="value" id="timer">000</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Best:</span>
+                    <span class="value" id="best-time">--</span>
+                </div>
+            </div>
+
+            <button class="new-game-btn" id="new-game">New Game</button>
+        </div>
+
+        <div class="game-board" id="game-board"></div>
+
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <h2 id="modal-title"></h2>
+                <p id="modal-message"></p>
+                <button class="modal-btn" id="modal-btn">Play Again</button>
+            </div>
+        </div>
+
+        <div class="modal" id="help-modal">
+            <div class="modal-content help-content">
+                <button class="close-btn" id="close-help">✕</button>
+                <h2>🎮 How to Play</h2>
+                
+                <div class="help-section">
+                    <h3>🎯 Objective</h3>
+                    <p>Clear the entire board without clicking on any mines!</p>
+                </div>
+
+                <div class="help-section">
+                    <h3>🖱️ Controls</h3>
+                    <div class="control-item">
+                        <span class="control-icon">👆</span>
+                        <div>
+                            <strong>Left Click / Tap</strong>
+                            <p>Reveal a cell</p>
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <span class="control-icon">🖱️</span>
+                        <div>
+                            <strong>Right Click / Long Press</strong>
+                            <p>Place or remove a flag</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🔢 Numbers</h3>
+                    <p>Numbers indicate how many mines are in the 8 adjacent cells</p>
+                    <div class="number-examples">
+                        <div class="example-cell">1</div>
+                        <div class="example-cell">2</div>
+                        <div class="example-cell">3</div>
+                        <div class="example-cell">4</div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>🚩 Symbols</h3>
+                    <div class="symbol-grid">
+                        <div class="symbol-item">
+                            <span class="symbol">💣</span>
+                            <p>Mine - Avoid!</p>
+                        </div>
+                        <div class="symbol-item">
+                            <span class="symbol">🚩</span>
+                            <p>Flag - Mark suspected mines</p>
+                        </div>
+                        <div class="symbol-item">
+                            <span class="symbol">⬜</span>
+                            <p>Empty - Safe cell with no adjacent mines</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h3>💡 Tips</h3>
+                    <ul class="tips-list">
+                        <li>Start from corners and edges</li>
+                        <li>Use logic to deduce mine locations</li>
+                        <li>Flag all known mines to keep track</li>
+                        <li>Empty cells auto-reveal adjacent safe cells</li>
+                    </ul>
+                </div>
+
+                <button class="modal-btn" id="close-help-btn">Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
